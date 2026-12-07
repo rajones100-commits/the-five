@@ -9,44 +9,38 @@
 </head>
 <body>
 <main>
-<header class="top"><div class="brand"><div class="logo" aria-hidden="true">5</div><div><div class="eyebrow">Season dashboard</div><h1>The Five</h1><p class="sub">52-week group betting tracker</p></div></div><div class="actions"><button class="btn" id="refresh" disabled>↻ Refresh</button><button class="btn primary" id="connect">Connect Google Sheets</button></div></header>
-<div class="line"><span class="status"><span class="dot"></span><span id="source" role="status">Connect your Google Sheet to start</span></span><span id="weeks">0 / 52 settled</span><div class="progress" role="progressbar" aria-label="Weeks settled" aria-valuemin="0" aria-valuemax="52" aria-valuenow="0"><span id="progress"></span></div></div>
+<header class="top"><div class="brand"><div class="logo" aria-hidden="true">5</div><div><div class="eyebrow">Season dashboard</div><h1>The Five</h1><p class="sub">52-week group betting tracker</p></div></div><div class="actions"><button class="btn primary" id="refresh">↻ Refresh results</button></div></header>
+<div class="line"><span class="status"><span class="dot"></span><span id="source" role="status">Loading latest results…</span></span><span id="weeks">0 / 52 settled</span><div class="progress" role="progressbar" aria-label="Weeks settled" aria-valuemin="0" aria-valuemax="52" aria-valuenow="0"><span id="progress"></span></div></div>
 <section class="stats" aria-label="Season totals"><div class="metric main"><div class="label">Net profit / loss</div><div class="value" id="profit">—</div><div class="sub" id="perPerson">Per person —</div></div><div class="metric"><div class="label">Total staked</div><div class="value" id="staked">—</div><div class="sub">£1,300 annual budget</div></div><div class="metric"><div class="label">Gross returns</div><div class="value" id="returns">—</div><div class="sub" id="roi">Return on stake —</div></div><div class="metric"><div class="label">Latest settled week</div><div class="value" id="latest">—</div><div class="sub" id="latestWeek">No settled weeks</div></div></section>
 <section class="panel chart-panel"><div class="head"><div><h2>Profit &amp; loss</h2><p class="sub" id="chartSubtitle">Running season total (£)</p></div><div class="switch" aria-label="Chart view"><button id="running" aria-pressed="true">Running</button><button id="weekly" aria-pressed="false">Weekly</button></div></div><svg id="chart" class="chart" viewBox="0 0 740 250" role="img" aria-label="Season profit and loss graph"></svg><div class="chart-note" id="chartNote" aria-live="polite">Select a point for weekly details.</div></section>
 <div class="sections"><section class="panel"><div class="head"><div><h2>Bet breakdown</h2><p class="sub">Net profit or loss, settled weeks only</p></div></div><div id="categories" class="empty">No results loaded.</div></section><section class="panel"><div class="head"><div><h2>Pick leaderboard</h2><p class="sub">Win rate across settled, non-void picks</p></div></div><div id="members" class="empty">No picks loaded.</div></section></div>
 <section class="panel section-gap"><div class="head"><div><h2>Year-end scenarios</h2><p class="sub">Historical extrapolation, not a prediction</p></div></div><div class="row"><div class="name">Remaining planned stake</div><span class="amount" id="remaining">—</span></div><div class="row"><div class="name">Run-rate year-end profit / loss</div><span class="amount" id="forecast">—</span></div><div class="row"><div class="name">If no further returns</div><span class="amount negative" id="downside">—</span></div></section>
 <section class="panel section-gap"><div class="head"><div><h2>Weekly results</h2><p class="sub">Most recent settled weeks first</p></div><button id="toggleWeeks" class="btn">Show all 52</button></div><div class="scroll"><table><thead><tr><th>Week</th><th>Stake</th><th>Return</th><th>Net P/L</th><th>Running P/L</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div></section>
-<details id="settings"><summary>Google Sheets connection settings</summary><div class="setup"><label for="sheet">Spreadsheet ID or link</label><input id="sheet" placeholder="Paste your Google Sheet link" autocomplete="off"><label for="client">OAuth client ID</label><input id="client" placeholder="…apps.googleusercontent.com" autocomplete="off"></div><p class="sub">Read-only access. Your Google account must have access to the spreadsheet. See the repository README for one-time setup.</p></details><p class="bottom">No bets are placed here. The dashboard reads your records; it does not predict outcomes. <span id="syncNote"></span></p>
+<p class="bottom">No bets are placed here. The dashboard reads your records; it does not predict outcomes. <span id="syncNote"></span></p>
 </main>
-<script src="config.js"></script>
-<script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 'use strict';
-const SNAPSHOT = null; // PREVIEW_DATA
-const cfg=window.APP_CONFIG||{};
-const scope='https://www.googleapis.com/auth/spreadsheets.readonly';
 const $=id=>document.getElementById(id), gbp=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'});
 const money=x=>x===null||x===undefined?'—':gbp.format(Math.abs(x)<.005?0:x);
 const number=x=>typeof x==='number'&&Number.isFinite(x)?x:null;
-const names=['Big Guy','Charlie','Bungle','Jasper','Jonners'];
-const categories=['Sky Boost','Sporting Life (small)','Sporting Life (big)','Lottery','Group bet'];
-const weights=[10,5,3,2,5];
-const state={data:null,mode:'running',all:false,token:null,expires:0,busy:false};
+const state={data:null,mode:'running',all:false,busy:false};
 const make=(tag,txt,cls)=>{const el=document.createElement(tag);if(txt!==undefined)el.textContent=txt;if(cls)el.className=cls;return el};
 const sign=x=>x>0?'positive':x<0?'negative':'';
 const setMoney=(id,n)=>{$(id).textContent=money(n);$(id).classList.remove('positive','negative');if(n!==null&&sign(n))$(id).classList.add(sign(n))};
-function parse(weekly,picks,dashboard){
- if(!weekly?.[0]||weekly[0][0]!=='Week'||weekly[0][11]!=='Status'||!picks?.[0]||picks[0][0]!=='Week')throw Error('Sheet layout differs from the expected Weekly Bets and Group Picks tabs.');
- const seen=new Set(); let running=0;
- const rows=weekly.slice(1).filter(r=>Number.isInteger(r[0])&&r[0]>=1&&r[0]<=52).sort((a,b)=>a[0]-b[0]).map(r=>{
-  if(seen.has(r[0]))throw Error('Duplicate week '+r[0]);seen.add(r[0]);
-  const settled=r[11]==='Settled'&&number(r[7])!==null&&number(r[8])!==null&&number(r[9])!==null;
-  const net=settled?r[9]:null;if(settled)running+=net;
-  return {week:r[0],stake:settled?r[7]:null,returns:settled?r[8]:null,net,running:settled?running:null,status:settled?'Settled':r[11]==='Partial'?'Partial':'Pending',components:r.slice(2,7)};
+function parseSnapshot(snapshot){
+ if(snapshot?.version!==1||!Array.isArray(snapshot.rows)||snapshot.rows.length!==52||!Array.isArray(snapshot.categories)||snapshot.categories.length!==5||!Array.isArray(snapshot.members)||snapshot.members.length!==5||!Number.isFinite(Date.parse(snapshot.asOf)))throw Error('Invalid dashboard data.');
+ let running=0;
+ const rows=snapshot.rows.map((r,i)=>{
+  if(r.week!==i+1||!['Settled','Partial','Pending'].includes(r.status))throw Error('Invalid week record.');
+  const settled=r.status==='Settled';
+  if(settled&&![r.stake,r.returns,r.net].every(Number.isFinite))throw Error('Invalid settled results.');
+  if(settled)running+=r.net;
+  return {...r, running:settled?running:null};
  });
- const complete=rows.filter(r=>r.status==='Settled'),sum=(key)=>complete.reduce((a,r)=>a+r[key],0);
- const cats=categories.map((name,i)=>{const stake=complete.length*weights[i],returns=complete.reduce((a,r)=>a+(number(r.components[i])??0),0);return {name,stake,returns,net:returns-stake}});
- const members=names.map((name,i)=>{const results=picks.slice(1).map(r=>String(r[2+i*2]||'').trim().toLowerCase());const wins=results.filter(v=>v==='win').length,losses=results.filter(v=>v==='loss').length,voids=results.filter(v=>v==='void').length;return{name,wins,losses,voids,rate:wins+losses?wins/(wins+losses):null}});
+ const complete=rows.filter(r=>r.status==='Settled');
+ const sum=key=>complete.reduce((a,r)=>a+r[key],0);
+ const cats=snapshot.categories.map(c=>{if(typeof c.name!=='string'||![c.stake,c.returns,c.net].every(Number.isFinite))throw Error('Invalid category.');return c});
+ const members=snapshot.members.map(m=>{if(typeof m.name!=='string'||![m.wins,m.losses,m.voids].every(n=>Number.isInteger(n)&&n>=0))throw Error('Invalid member record.');return {...m,rate:m.wins+m.losses?m.wins/(m.wins+m.losses):null}});
  const stake=sum('stake'),returns=sum('returns'),net=sum('net'),n=complete.length,remaining=(52-n)*25;
  return {rows,complete,cats,members,stake,returns,net,n,remaining,forecast:n?net/n*52:null,downside:net-remaining,latest:complete.at(-1)||null};
 }
@@ -79,26 +73,25 @@ function draw(){
 $('running').addEventListener('click',()=>{state.mode='running';$('running').setAttribute('aria-pressed','true');$('weekly').setAttribute('aria-pressed','false');draw()});
 $('weekly').addEventListener('click',()=>{state.mode='weekly';$('running').setAttribute('aria-pressed','false');$('weekly').setAttribute('aria-pressed','true');draw()});
 $('toggleWeeks').addEventListener('click',()=>{state.all=!state.all;$('toggleWeeks').textContent=state.all?'Recent only':'Show all 52';renderRows()});
-function getId(){const input=$('sheet').value.trim(),match=input.match(/\/spreadsheets\/d\/([\w-]+)/);return match?match[1]:/^[\w-]{15,}$/.test(input)?input:null}
 function status(t){$('source').textContent=t}
 async function refresh(){
- if(state.busy)return;if(!state.token||Date.now()>=state.expires){state.token=null;status('Google session expired — reconnect to refresh');$('refresh').disabled=true;return}
- const id=getId();if(!id){status('Enter a valid spreadsheet URL or ID');return}
- state.busy=true;$('refresh').disabled=true;status('Reading Google Sheets…');
- try{const qs=new URLSearchParams({valueRenderOption:'UNFORMATTED_VALUE',dateTimeRenderOption:'SERIAL_NUMBER'});["'Weekly Bets'!B6:N58","'Group Picks'!B6:O58","'Dashboard'!B7:G34"].forEach(v=>qs.append('ranges',v));const response=await fetch('https://sheets.googleapis.com/v4/spreadsheets/'+encodeURIComponent(id)+'/values:batchGet?'+qs,{headers:{Authorization:'Bearer '+state.token},cache:'no-store'});if(!response.ok){if(response.status===401){state.token=null;throw Error('Google sign-in expired. Reconnect.')}if(response.status===403)throw Error('Access denied. Check Sheets API and spreadsheet sharing.');throw Error('Unable to load sheet (HTTP '+response.status+').')};const result=await response.json(),v=result.valueRanges||[];render(parse(v[0]?.values,v[1]?.values,v[2]?.values));status('Live Google Sheets • '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}));$('syncNote').textContent='Refreshes every 5 minutes while connected.';}catch(e){status('Not synced: '+e.message);$('syncNote').textContent='Previously displayed data may be stale.'}finally{state.busy=false;$('refresh').disabled=!state.token}
+ if(state.busy)return;
+ state.busy=true;$('refresh').disabled=true;status('Refreshing results…');
+ try{
+  const response=await fetch('./data.json',{cache:'no-store'});
+  if(!response.ok)throw Error('Results unavailable (HTTP '+response.status+').');
+  const snapshot=await response.json();
+  render(parseSnapshot(snapshot));
+  const updated=new Date(snapshot.asOf).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'});
+  status('Sheet results • updated '+updated);
+  $('syncNote').textContent='The published results are checked automatically for updates; tap Refresh results to reload.';
+ }catch(e){status('Could not refresh: '+e.message);$('syncNote').textContent=state.data?'Previously displayed results may be stale.':'Please try again shortly.'}
+ finally{state.busy=false;$('refresh').disabled=false}
 }
-$('sheet').value=cfg.spreadsheetId||'';$('client').value=cfg.clientId||'';
-$('connect').addEventListener('click',()=>{
- if(SNAPSHOT){status('Snapshot preview — live connection requires the deployed app');return}
- if(state.token){state.token=null;state.expires=0;state.data=null;location.reload();return}
- const clientId=$('client').value.trim();
- if(!getId()||!clientId.endsWith('.apps.googleusercontent.com')){$('settings').open=true;status('Add the sheet link and Google OAuth client ID first');return}
- if(!window.google?.accounts?.oauth2){status('Google sign-in library unavailable; reload and retry');return}
- const client=google.accounts.oauth2.initTokenClient({client_id:clientId,scope,callback:result=>{if(result.error||!result.access_token){status('Google authorization was not completed');return}if(!google.accounts.oauth2.hasGrantedAllScopes(result,scope)){status('Google Sheets read permission was not granted');return}state.token=result.access_token;state.expires=Date.now()+Math.max(0,Number(result.expires_in||3600)-30)*1000;$('connect').textContent='Disconnect';refresh()},error_callback:()=>status('Google sign-in was interrupted')});client.requestAccessToken({prompt:''});
-});
-$('refresh').addEventListener('click',()=>SNAPSHOT?status('Snapshot preview • not connected'):refresh());
-setInterval(()=>{if(state.token&&!document.hidden)refresh()},300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state.token)refresh()});
-if(SNAPSHOT){render(parse(SNAPSHOT.weekly,SNAPSHOT.picks,SNAPSHOT.dashboard));status('Snapshot • '+SNAPSHOT.asOf+' • not live');$('connect').textContent='Preview only';$('connect').disabled=true;$('settings').hidden=true;$('syncNote').textContent='This private preview shows the latest retrieved records, not a live connection.';}else{draw();$('settings').open=!cfg.clientId||!cfg.spreadsheetId}
+$('refresh').addEventListener('click',refresh);
+setInterval(()=>{if(!document.hidden)refresh()},300000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+draw();refresh();
 </script>
 </body>
 </html>
