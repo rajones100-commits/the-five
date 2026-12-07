@@ -1,0 +1,434 @@
+{
+  "version": 1,
+  "asOf": "2026-12-07T18:36:09.796Z",
+  "rows": [
+    {
+      "week": 1,
+      "stake": 25,
+      "returns": 20,
+      "net": -5,
+      "status": "Settled"
+    },
+    {
+      "week": 2,
+      "stake": 25,
+      "returns": 0,
+      "net": -25,
+      "status": "Settled"
+    },
+    {
+      "week": 3,
+      "stake": 25,
+      "returns": 91.51,
+      "net": 66.51,
+      "status": "Settled"
+    },
+    {
+      "week": 4,
+      "stake": 25,
+      "returns": 20,
+      "net": -5,
+      "status": "Settled"
+    },
+    {
+      "week": 5,
+      "stake": 25,
+      "returns": 1,
+      "net": -24,
+      "status": "Settled"
+    },
+    {
+      "week": 6,
+      "stake": 25,
+      "returns": 40,
+      "net": 15,
+      "status": "Settled"
+    },
+    {
+      "week": 7,
+      "stake": 25,
+      "returns": 40,
+      "net": 15,
+      "status": "Settled"
+    },
+    {
+      "week": 8,
+      "stake": 25,
+      "returns": 22.5,
+      "net": -2.5,
+      "status": "Settled"
+    },
+    {
+      "week": 9,
+      "stake": 25,
+      "returns": 5,
+      "net": -20,
+      "status": "Settled"
+    },
+    {
+      "week": 10,
+      "stake": 25,
+      "returns": 0,
+      "net": -25,
+      "status": "Settled"
+    },
+    {
+      "week": 11,
+      "stake": 25,
+      "returns": 20,
+      "net": -5,
+      "status": "Settled"
+    },
+    {
+      "week": 12,
+      "stake": 25,
+      "returns": 22,
+      "net": -3,
+      "status": "Settled"
+    },
+    {
+      "week": 13,
+      "stake": 25,
+      "returns": 0,
+      "net": -25,
+      "status": "Settled"
+    },
+    {
+      "week": 14,
+      "stake": 25,
+      "returns": 0,
+      "net": -25,
+      "status": "Settled"
+    },
+    {
+      "week": 15,
+      "stake": 25,
+      "returns": 0,
+      "net": -25,
+      "status": "Settled"
+    },
+    {
+      "week": 16,
+      "stake": 25,
+      "returns": 0,
+      "net": -25,
+      "status": "Settled"
+    },
+    {
+      "week": 17,
+      "stake": 25,
+      "returns": 20,
+      "net": -5,
+      "status": "Settled"
+    },
+    {
+      "week": 18,
+      "stake": null,
+      "returns": null,
+      "net": null,
+      "status": "Pending"
+    },
+    {
+      "week": 19,
+      "stake": null,
+      "returns": null,
+      "net": null,
+      "status": "Pending"
+    },
+    {
+      "week": 20,
+      "stake": null,
+      "returns": null,
+      "net": null,
+      "status": "Pending"
+    },
+    {
+      "week": 21,
+      "stake": null,
+      "returns": null,
+      "net": null,
+      "status": "Pending"
+    },
+    {
+      "week": 22,
+      "stake": null,
+      "returns": null,
+      "net": null,
+      "status": "Pending"
+    },
+    {
+      "week": 23,
+      "stake": null,
+      "returns": null,
+      "net": null,
+      "status": "Pending"
+    },
+    {
+      "week": 24,
+      "stake": null,
+      "returns": null,
+      "net": null,
+      "status": "Pending"
+    },
+    {
+      "week": 25,
+      "stake": null,
+      "returns": null,
+      "net": null,
+      "status": "Pending"
+    },
+    {
+      "week": 26,
+      "stake": null,
+      "returns": null,
+      "net": null,
+      "status": "Pending"
+    },
+    {
+      "week": 27,
+      "stake": null,
+      "returns": null,
+      "net": null,
+      "status": "Pending"
+    },
+    {
+      "week": 28,
+      "stake": null,
+      "returns": null,
+      "net": null,
+      "status": "Pending"
+    },
+    {
+      "week": 29,
+      "stake": null,
+      "returns": null,
+      "net": null,
+      "status": "Pending"
+    },
+    {
+      "week": 30,
+      "stake": null,
+      "returns": null,
+      "net": null,
+      "status": "Pending"
+    },
+    {
+      "week": 31,
+      "stake": null,
+      "returns": null,
+      "net": null,
+      "status": "Pending"
+    },
+    {
+      "week": 32,
+      "stake": null,
+      "returns": null,
+      "net": null,
+      "status": "Pending"
+    },
+    {
+      "week": 33,
+      "stake": null,
+      "returns": null,
+      "net": null,
+      "status": "Pending"
+    },
+    {
+      "week": 34,
+      "stake": null,
+      "returns": null,
+      "net": null,
+      "status": "Pending"
+    },
+    {
+      "week": 35,
+      "stake": null,
+      "returns": null,
+      "net": null,
+      "status": "Pending"
+    },
+    {
+      "week": 36,
+      "stake": null,
+      "returns": null,
+      "net": null,
+      "status": "Pending"
+    },
+    {
+      "week": 37,
+      "stake": null,
+      "returns": null,
+      "net": null,
+      "status": "Pending"
+    },
+    {
+      "week": 38,
+      "stake": null,
+      "returns": null,
+      "net": null,
+      "status": "Pending"
+    },
+    {
+      "week": 39,
+      "stake": null,
+      "returns": null,
+      "net": null,
+      "status": "Pending"
+    },
+    {
+      "week": 40,
+      "stake": null,
+      "returns": null,
+      "net": null,
+      "status": "Pending"
+    },
+    {
+      "week": 41,
+      "stake": null,
+      "returns": null,
+      "net": null,
+      "status": "Pending"
+    },
+    {
+      "week": 42,
+      "stake": null,
+      "returns": null,
+      "net": null,
+      "status": "Pending"
+    },
+    {
+      "week": 43,
+      "stake": null,
+      "returns": null,
+      "net": null,
+      "status": "Pending"
+    },
+    {
+      "week": 44,
+      "stake": null,
+      "returns": null,
+      "net": null,
+      "status": "Pending"
+    },
+    {
+      "week": 45,
+      "stake": null,
+      "returns": null,
+      "net": null,
+      "status": "Pending"
+    },
+    {
+      "week": 46,
+      "stake": null,
+      "returns": null,
+      "net": null,
+      "status": "Pending"
+    },
+    {
+      "week": 47,
+      "stake": null,
+      "returns": null,
+      "net": null,
+      "status": "Pending"
+    },
+    {
+      "week": 48,
+      "stake": null,
+      "returns": null,
+      "net": null,
+      "status": "Pending"
+    },
+    {
+      "week": 49,
+      "stake": null,
+      "returns": null,
+      "net": null,
+      "status": "Pending"
+    },
+    {
+      "week": 50,
+      "stake": null,
+      "returns": null,
+      "net": null,
+      "status": "Pending"
+    },
+    {
+      "week": 51,
+      "stake": null,
+      "returns": null,
+      "net": null,
+      "status": "Pending"
+    },
+    {
+      "week": 52,
+      "stake": null,
+      "returns": null,
+      "net": null,
+      "status": "Pending"
+    }
+  ],
+  "categories": [
+    {
+      "name": "Sky Boost",
+      "stake": 170,
+      "returns": 244.5,
+      "net": 74.5
+    },
+    {
+      "name": "Sporting Life (small)",
+      "stake": 85,
+      "returns": 0,
+      "net": -85
+    },
+    {
+      "name": "Sporting Life (big)",
+      "stake": 51,
+      "returns": 0,
+      "net": -51
+    },
+    {
+      "name": "Lottery",
+      "stake": 34,
+      "returns": 6,
+      "net": -28
+    },
+    {
+      "name": "Group bet",
+      "stake": 85,
+      "returns": 51.51,
+      "net": -33.49
+    }
+  ],
+  "members": [
+    {
+      "name": "Big Guy",
+      "wins": 10,
+      "losses": 5,
+      "voids": 0
+    },
+    {
+      "name": "Charlie",
+      "wins": 9,
+      "losses": 6,
+      "voids": 0
+    },
+    {
+      "name": "Bungle",
+      "wins": 8,
+      "losses": 7,
+      "voids": 0
+    },
+    {
+      "name": "Jasper",
+      "wins": 9,
+      "losses": 6,
+      "voids": 0
+    },
+    {
+      "name": "Jonners",
+      "wins": 11,
+      "losses": 4,
+      "voids": 0
+    }
+  ]
+}
