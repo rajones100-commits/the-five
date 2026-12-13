@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "asOf": "2026-12-07T20:25:40.913Z",
+  "asOf": "2026-12-13T12:06:45.373Z",
   "rows": [
     {
       "week": 1,
@@ -123,10 +123,10 @@
     },
     {
       "week": 18,
-      "stake": null,
-      "returns": null,
-      "net": null,
-      "status": "Pending"
+      "stake": 25,
+      "returns": 20,
+      "net": -5,
+      "status": "Settled"
     },
     {
       "week": 19,
@@ -370,63 +370,63 @@
   "categories": [
     {
       "name": "Sky Boost",
-      "stake": 170,
-      "returns": 244.5,
-      "net": 74.5
+      "stake": 180,
+      "returns": 264.5,
+      "net": 84.5
     },
     {
       "name": "Sporting Life (small)",
-      "stake": 85,
+      "stake": 90,
       "returns": 0,
-      "net": -85
+      "net": -90
     },
     {
       "name": "Sporting Life (big)",
-      "stake": 51,
+      "stake": 54,
       "returns": 0,
-      "net": -51
+      "net": -54
     },
     {
       "name": "Lottery",
-      "stake": 34,
+      "stake": 36,
       "returns": 6,
-      "net": -28
+      "net": -30
     },
     {
       "name": "Group bet",
-      "stake": 85,
+      "stake": 90,
       "returns": 51.51,
-      "net": -33.49
+      "net": -38.49
     }
   ],
   "members": [
     {
       "name": "Big Guy",
-      "wins": 10,
+      "wins": 11,
       "losses": 5,
       "voids": 0
     },
     {
       "name": "Charlie",
-      "wins": 9,
+      "wins": 10,
       "losses": 6,
       "voids": 0
     },
     {
       "name": "Bungle",
       "wins": 8,
-      "losses": 7,
+      "losses": 8,
       "voids": 0
     },
     {
       "name": "Jasper",
-      "wins": 9,
+      "wins": 10,
       "losses": 6,
       "voids": 0
     },
     {
       "name": "Jonners",
-      "wins": 11,
+      "wins": 12,
       "losses": 4,
       "voids": 0
     }
