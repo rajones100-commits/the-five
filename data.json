@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "asOf": "2026-12-13T12:06:45.373Z",
+  "asOf": "2026-12-20T10:01:45.156Z",
   "rows": [
     {
       "week": 1,
@@ -130,10 +130,10 @@
     },
     {
       "week": 19,
-      "stake": null,
-      "returns": null,
-      "net": null,
-      "status": "Pending"
+      "stake": 25,
+      "returns": 20,
+      "net": -5,
+      "status": "Settled"
     },
     {
       "week": 20,
@@ -370,33 +370,33 @@
   "categories": [
     {
       "name": "Sky Boost",
-      "stake": 180,
-      "returns": 264.5,
-      "net": 84.5
+      "stake": 190,
+      "returns": 284.5,
+      "net": 94.5
     },
     {
       "name": "Sporting Life (small)",
-      "stake": 90,
+      "stake": 95,
       "returns": 0,
-      "net": -90
+      "net": -95
     },
     {
       "name": "Sporting Life (big)",
-      "stake": 54,
+      "stake": 57,
       "returns": 0,
-      "net": -54
+      "net": -57
     },
     {
       "name": "Lottery",
-      "stake": 36,
+      "stake": 38,
       "returns": 6,
-      "net": -30
+      "net": -32
     },
     {
       "name": "Group bet",
-      "stake": 90,
+      "stake": 95,
       "returns": 51.51,
-      "net": -38.49
+      "net": -43.49
     }
   ],
   "members": [
